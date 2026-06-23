@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لمسات مصممة | تصميم احترافي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{
+    background:#07070d;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* الخلفية */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    background: radial-gradient(circle at 20% 20%, #7a00ff55, transparent 40%),
+                radial-gradient(circle at 80% 30%, #00d4ff33, transparent 40%),
+                radial-gradient(circle at 50% 80%, #ff00aa22, transparent 50%);
+    animation: moveBg 10s infinite alternate ease-in-out;
+}
+
+@keyframes moveBg{
+    0%{transform:scale(1) translateY(0);}
+    100%{transform:scale(1.2) translateY(-20px);}
+}
+
+/* 🔥 هيدر بثلاث مناطق */
+header{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(10,10,20,0.6);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:10;
+    border-bottom:1px solid #222;
+}
+
+/* القائمة (يسار) */
+nav{
+    display:flex;
+    justify-content:flex-start;
+    gap:20px;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00d4ff;
+}
+
+/* 🔥 الشعار في المنتصف */
+.logo{
+    display:flex;
+    justify-content:center;
+}
+
+.logo img{
+    height:95px;
+    border-radius:12px;
+    transition:0.3s ease;
+}
+
+.logo img:hover{
+    transform:scale(1.08);
+    filter:drop-shadow(0 0 12px #00d4ff);
+}
+
+/* جهة فارغة (يمين) */
+.spacer{
+    display:flex;
+    justify-content:flex-end;
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+    padding:120px 20px;
+}
+
+.hero h1{
+    font-size:52px;
+    background:linear-gradient(90deg,#7a00ff,#00d4ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#bbb;
+    font-size:18px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 28px;
+    background:linear-gradient(45deg,#7a00ff,#00d4ff);
+    color:#fff;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* الخدمات */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:70px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#00d4ff;
+}
+
+/* القناة */
+.channel{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.channel img{
+    width:180px;
+    border-radius:20px;
+}
+
+/* التواصل */
+.contact{
+    text-align:center;
+    padding:60px;
+}
+
+.icons a{
+    margin:10px;
+    display:inline-block;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(8px);
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.icons a:hover{
+    background:#00d4ff;
+    color:#000;
+}
+
+/* footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#0a0a12;
+    color:#888;
+}
+
+/* واتساب عائم */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    background:#25D366;
+    color:#fff;
+    padding:14px 16px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 0 20px #25D36655;
+    z-index:999;
+}
+
+.whatsapp:hover{
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+
+    <!-- القائمة (يسار) -->
+    <nav>
+        <a href="#services">الخدمات</a>
+        <a href="#channel">القناة</a>
+        <a href="#contact">تواصل</a>
+    </nav>
+
+    <!-- الشعار في الوسط -->
+    <div class="logo">
+        <img src="images/logo.png" alt="logo">
+    </div>
+
+    <!-- مساحة فارغة (يمين) -->
+    <div class="spacer"></div>
+
+</header>
+
+<section class="hero">
+    <h1>لمسات مصممة</h1>
+    <p>نحوّل أفكارك إلى مواقع وفيديوهات احترافية بالذكاء الاصطناعي</p>
+    <a class="btn" href="#contact">ابدأ مشروعك الآن</a>
+</section>
+
+<section id="services" class="services">
+
+<div class="card">
+<h3>🎬 فيديوهات AI</h3>
+<p>إعلانات وتحريك شخصيات ومونتاج احترافي.</p>
+</div>
+
+<div class="card">
+<h3>🌐 تصميم مواقع</h3>
+<p>مواقع حديثة سريعة ومتجاوبة مع جميع الأجهزة.</p>
+</div>
+
+<div class="card">
+<h3>📊 عروض تقديمية</h3>
+<p>تصميم PowerPoint احترافي وجذاب.</p>
+</div>
+
+<div class="card">
+<h3>🎨 هوية بصرية</h3>
+<p>تصميم شعار وهوية كاملة لعلامتك التجارية.</p>
+</div>
+
+</section>
+
+<section id="channel" class="channel">
+    <h2>القناة التعليمية</h2>
+    <img src="images/channel.png" alt="">
+</section>
+
+<section id="contact" class="contact">
+    <h2>تواصل معي</h2>
+    <div class="icons">
+        <a href="https://youtube.com">يوتيوب</a>
+        <a href="https://instagram.com">إنستجرام</a>
+        <a href="https://wa.me/96897198011?text=مرحبا%20أريد%20خدمة">واتساب</a>
+    </div>
+</section>
+
+<footer>
+© 2026 لمسات مصممة
+</footer>
+
+<!-- واتساب عائم -->
+<a class="whatsapp" href="https://wa.me/96897198011?text=مرحبا%20أريد%20خدمة">
+💬
+</a>
+
+<script>
+const cards = document.querySelectorAll(".card");
+
+function show(){
+    cards.forEach(c=>{
+        if(c.getBoundingClientRect().top < window.innerHeight - 80){
+            c.classList.add("show");
+        }
+    });
+}
+
+window.addEventListener("scroll", show);
+window.addEventListener("load", show);
+</script>
+
+</body>
+</html>
